@@ -2,6 +2,14 @@
 
 <!-- fleet:node-26-13-1 v1 --> Node 26.13.1 LTS (.nvmrc), packages latest — 2026-11-16
 
+<!-- issue-queues:v1 -->
+## 🔴 Open issues — read first, every session
+
+This repository's open defects are in `docs/REPORTED-ISSUES.md`. Read it at the start of every session, before other
+work, and fix what your task allows. A fixed entry moves to `docs/RESOLVED-ISSUES.md` with its date and the fixing commit
+or version; nothing is deleted. The project root's `CLAUDE.md` lists the queues of the sibling repositories.
+<!-- /issue-queues:v1 -->
+
 ## Sub-agents & Skills — Main-Context-First (IRON-SOLID)
 Default/built-in sub-agents (`general-purpose`, `Explore`, `Plan`, `claude`, `fork`, …) do NOT have
 access to `/skills`, so delegating to them silently SKIPS the skills RULE #0 requires — a confirmed
