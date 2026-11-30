@@ -1,0 +1,73 @@
+{
+  "$schema": "seo-pending-tracker",
+  "description": "Resumable tracker of pending SEO/AEO work for this repo, filled from the daily Google Search Console, Bing Webmaster Tools and Yandex Webmaster audit. The first sub-task with status 'pending' or 'in_progress' is the next thing to work on.",
+  "module": "seo-pending",
+  "repo": "aoneahsan/macleanup",
+  "createdAt": "2026-11-30",
+  "lastUpdated": "2026-11-30",
+  "priority": "urgent",
+  "sourceIssues": [
+    "aoneahsan/macleanup#1"
+  ],
+  "masterTracker": "aoneahsan/projects-finalization-record#1",
+  "userDecisions": {
+    "scope": "Production pages only. Owner wants every end-user page crawlable, in the sitemap and indexed, with JSON-LD and llms.txt kept current.",
+    "aiCrawlers": "Keep GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and Bingbot allowed in robots.txt."
+  },
+  "knownRisks": [
+    "Some items may already be fixed by a deploy after the report date: check the live page first, and if it is fixed just mark the sub-task complete with the evidence."
+  ],
+  "phases": [
+    {
+      "id": "phase01",
+      "title": "Tasks (aoneahsan/macleanup#1)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase01.1",
+          "title": "Homebrew tap: create `aoneahsan/homebrew-tap` with `Formula/macleanup.rb` (Node formula that installs the npm tarball, `depends_on \"node\"`, `test do` runs `macleanup --version`) and `Casks/macleanup.rb` for the desktop `.dmg` (with `zap` stanza). Install line: `brew install aoneahsan/tap/macleanup`.",
+          "status": "pending",
+          "note": "Source: aoneahsan/macleanup#1, reported 2026-11-28.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase01.2",
+          "title": "Add the brew line to the README, macleanup.aoneahsan.com/download and the docs install page.",
+          "status": "pending",
+          "note": "Source: aoneahsan/macleanup#1, reported 2026-11-28.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase01.3",
+          "title": "homebrew-core: once the repo meets Homebrew's notability bar (roughly 75+ stars / 30+ forks, or real usage), open a PR to Homebrew/homebrew-core. Until then, keep the tap.",
+          "status": "pending",
+          "note": "Source: aoneahsan/macleanup#1, reported 2026-11-28.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase01.4",
+          "title": "homebrew-cask: submit the desktop app cask to Homebrew/homebrew-cask once notarized and stable.",
+          "status": "pending",
+          "note": "Source: aoneahsan/macleanup#1, reported 2026-11-28.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase01.5",
+          "title": "MacUpdate (macupdate.com) and Softpedia Mac developer submissions (free).",
+          "status": "pending",
+          "note": "Source: aoneahsan/macleanup#1, reported 2026-11-28.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase01.6",
+          "title": "Make sure the GitHub repo has: website field = https://macleanup.aoneahsan.com, topics (`macos`, `cleanup`, `disk-space`, `cli`, `homebrew`, `dry-run`), a social preview image and a license badge.",
+          "status": "pending",
+          "note": "Source: aoneahsan/macleanup#1, reported 2026-11-28.",
+          "awaitingUser": false
+        }
+      ]
+    }
+  ],
+  "runHistory": [],
+  "resumeInstructions": "1) git pull. 2) Find the first pending sub-task here. 3) Check the live URL; fix it if still broken. 4) Run the project's typecheck/lint/build, deploy, and re-check the live HTML (view-source, not the rendered DOM). 5) Mark the sub-task complete with a one-line note of what changed, tick the matching checkbox in the source issue and comment there with the evidence. 6) When every sub-task is complete, close the source issue(s). One commit per session."
+}
