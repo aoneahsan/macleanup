@@ -43,11 +43,11 @@ It is a terminal tool for macOS only, with no telemetry. `--check-update` contac
 
 | | |
 |---|---|
-| **Version** | `5.3.1` |
+| **Version** | `5.3.2` |
 | **License** | MIT |
 | **Node** | `>=14` (only needed for the `npx` / `npm` install paths) |
 | **Platforms** | macOS 11 Big Sur or later · Apple Silicon + Intel |
-| **Install size** | ~79 kB packed · ~246 kB unpacked (5.2.x, measured with `npm pack`) |
+| **Install size** | ~83 kB packed · ~255 kB unpacked (5.3.2, measured with `npm pack`) |
 | **Types** | None — this is a CLI, not a library |
 | **Status** | Stable · actively maintained |
 
@@ -75,6 +75,7 @@ It is a terminal tool for macOS only, with no telemetry. `--check-update` contac
 - [💬 Support](#support)
 - [📄 License](#license)
 - [👤 Author](#author)
+- [🌐 More from Zaions](#more-from-zaions)
 - [🔗 Links](#links)
 - [🏷️ Keywords](#keywords)
 
@@ -101,9 +102,9 @@ breakdown is in [Usage](#usage).
 
 | Tier | What happens | Recoverable? |
 |---|---|---|
-| **Rebuilds** | Caches, logs, temp files and build artefacts are removed from disk. Some caches and build output can be regenerated. | Deleted logs and temp files may hold unique information; restoring those needs a backup. |
+| **Rebuilds** | Caches, logs and temp files are removed from disk. Apps and package managers build most caches again. | Deleted logs and temp files may hold unique information; restoring those needs a backup. |
 | **Moved to Trash** | Uninstalled apps and their companion data (section 21), orphaned app data (12), and large stale files (24) go to the Trash via Finder. | Yes, until you empty the Trash. |
-| **Permanently deleted** | Emptying the Trash (10), Time Machine local snapshots (11), iOS/iPadOS device backups (16), Xcode archives (17), LaunchAgent/Daemon plists (25), and pruned Docker **volumes** (4). | **No.** These are gone. |
+| **Permanently deleted** | Emptying the Trash (10), Time Machine local snapshots (11), iOS/iPadOS device backups (16), Xcode archives (17), the `/private/var/folders` deep cache (14), stale build folders (23), LaunchAgent/Daemon plists (25), and pruned Docker **volumes** (4). | **No.** These are gone. A build folder can be reinstalled if its lockfile and packages are still available. |
 
 Two behaviours are easy to miss, and both are real:
 
@@ -201,7 +202,7 @@ npx macleanup
 | 1 | Xcode caches, DerivedData, simulators | Rebuilds | — | |
 | 2 | Android / Gradle caches | Rebuilds | — | |
 | 3 | Package-manager caches (npm, yarn, pnpm, brew, pip, pod, cargo, go, ruby, flutter) | Rebuilds | — | |
-| 4 | Docker prune | Rebuilds / **Permanent** | — | Images re-pull; **pruned volumes do not come back** |
+| 4 | Docker prune | Rebuilds | — | Images re-pull. Volumes are kept unless you type a separate `yes`; **a pruned volume does not come back** |
 | 5 | User caches (`~/Library/Caches`, Saved State) | Rebuilds | — | Browsers preserved |
 | 6 | System caches (`/Library/Caches`) | Rebuilds | sudo | Deep-gated |
 | 7 | Logs (user + system) | Rebuilds | sudo | Old files only |
@@ -210,17 +211,17 @@ npx macleanup
 | 10 | Empty Trash | **Permanent** | — | Deep-gated in batch mode; excluded from `minimal` |
 | 11 | Time Machine local snapshots | **Permanent** | sudo | Deep-gated |
 | 12 | Orphaned app-data scan | Trash | — | Leaves data in place if Finder cannot move it |
-| 13 | System maintenance (`periodic`) | Rebuilds | sudo | Runs Apple's own scripts |
-| 14 | Deep cache `/private/var/folders` | Rebuilds | sudo | Deep-gated · **needs a reboot** · typed `yes` |
+| 13 | System maintenance (`periodic`) | Report | sudo | Runs Apple's own scripts; macOS decides which logs it rotates |
+| 14 | Deep cache `/private/var/folders` | **Permanent** | sudo | Deep-gated · **needs a reboot** · typed `yes` |
 | 15 | Installer leftovers report | Report | — | Advisory only |
 | 16 | iOS / iPadOS device backups | **Permanent** | — | Per-device review |
 | 17 | Xcode archives | **Permanent** | — | Per-archive review |
 | 18 | Large files report | Report | — | ≥500 MB in `$HOME` |
 | 19 | Browser caches | Rebuilds | — | Chromium and Firefox families, all profiles |
-| 20 | DNS / mDNS reset | Rebuilds | sudo | Flushes only; deletes nothing |
+| 20 | DNS / mDNS reset | Report | sudo | Flushes only; deletes nothing |
 | 21 | Unused apps — review or bulk uninstall | Trash | — | Deep-gated · leaves app and data in place if Finder move fails |
 | 22 | Purgeable space trigger | Report | — | Creates and removes one temp file |
-| 23 | Stale build artefacts (`node_modules`, `vendor`, `dist`, …) | Rebuilds | — | Deleted directly, **not** to Trash; reinstall to restore |
+| 23 | Stale build artefacts (`node_modules`, `vendor`, `dist`, …) | **Permanent** | — | Deleted directly, **not** to Trash; reinstalling restores most of it |
 | 24 | Large stale files ≥N GB unused N+ days | Trash | — | Deep-gated · Trash only, no direct-delete fallback |
 | 25 | LaunchAgents / LaunchDaemons audit | **Permanent** | sudo\* | Unloads then removes the `.plist` |
 | 26 | Disk-usage report | Report | — | `$HOME` and `~/Library` |
@@ -368,7 +369,7 @@ More symptoms: [Troubleshooting](https://macleanup-docs.aoneahsan.com/troublesho
 - **Heuristics, not certainty.** The orphaned-app-data matcher and the unused-app detector are heuristics.
   Review what they list; that is why both are interactive.
 - **`sudo` sections are genuinely privileged.** They run as root against system paths. Read the prompt.
-- **Not audited by a third party.** It is MIT-licensed and two files long — read it before you run it.
+- **Not audited by a third party.** It is MIT-licensed bash you can open — read it before you run it.
 
 <a id="faq"></a>
 ## ❓ FAQ&nbsp;[#](#faq)
@@ -387,12 +388,11 @@ It downloads the published package into npm's cache and runs `bin/macleanup.js`,
 `macleanup.sh` through bash. Your logs and reports go to `~/.macleanup/`, never the cache, so they survive.
 
 **Can I read the source before running it?**
-Yes, and you should. The tool is two files: `macleanup.sh` (about 3,600 lines of bash) and
-`bin/macleanup.js` (about 100 lines of Node).
+Yes, and you should. `macleanup.sh` is a short entry file that loads the modules in `lib/`, in order, and each
+module is under 500 lines of bash. `bin/macleanup.js` is the small Node launcher.
 
-**Why one bash file instead of a Homebrew formula?**
-A single file means no curl-pipe-bash, no tap to trust, and no signing surface — you can read every line
-before it runs.
+**Why plain bash instead of a Homebrew formula?**
+There is no curl-pipe-bash and no tap to trust, and you can read every line before it runs.
 
 **Can I add my own section?**
 Yes — MIT lets you fork and modify freely. For a mainline feature, open an issue describing the use case.
@@ -419,7 +419,7 @@ Which document answers which question:
 <a id="changelog"></a>
 ## 🔄 Changelog&nbsp;[#](#changelog)
 
-Latest release: **`5.2.x`** — the [macleanup desktop app](https://macleanup.aoneahsan.com/download) ships beside the command line and runs this same script in a window. 5.1.0 added the `--json-events` stream and keep/archive paths; 5.2.0 added a toolchain inventory in section 0. Since 5.0.0 everything uses one name: the command is `macleanup`, data lives in `~/.macleanup/`, the config file is `~/.macleanuprc`. The changelog has the details.
+Latest release: **`5.3.x`** — the [macleanup desktop app](https://macleanup.aoneahsan.com/download) ships beside the command line and runs this same script in a window. 5.1.0 added the `--json-events` stream and keep/archive paths; 5.2.0 added a toolchain inventory in section 0; 5.3.0 stopped the disk report reading `~/Music`, `~/Movies` and `~/Pictures`. Since 5.0.0 everything uses one name: the command is `macleanup`, data lives in `~/.macleanup/`, the config file is `~/.macleanuprc`. The changelog has the details.
 
 <a id="contributing"></a>
 ## 🤝 Contributing&nbsp;[#](#contributing)
@@ -435,14 +435,15 @@ Security issues go privately to [aoneahsan@gmail.com](mailto:aoneahsan@gmail.com
 ## 🗂️ Repository&nbsp;[#](#repository)
 
 ```text
-macleanup.sh   the tool — all cleanup logic lives here (published)
+macleanup.sh     entry file: loads the modules in order (published)
+lib/             the cleanup sections and everything they share (published)
 bin/             Node launcher that spawns the script for npx (published)
 docs/            the manual
                  (the desktop app lives in its own repository and ships through this repo's Releases)
 assets/logo/     SVG logo masters
 ```
 
-Only `macleanup.sh`, `bin/`, and the four root Markdown files ship in the npm tarball. At runtime every
+Only `macleanup.sh`, `lib/`, `bin/`, and the four root Markdown files ship in the npm tarball. At runtime every
 invocation reads and writes `~/.macleanup/{logs,reports}/`, never the repository.
 
 <a id="support"></a>
@@ -468,6 +469,13 @@ Made by **the macleanup team** — [macleanup.aoneahsan.com](https://macleanup.a
 [docs](https://macleanup-docs.aoneahsan.com) · [issues](https://github.com/aoneahsan/macleanup/issues) ·
 [aoneahsan@gmail.com](mailto:aoneahsan@gmail.com)
 
+<a id="more-from-zaions"></a>
+## 🌐 More from Zaions&nbsp;[#](#more-from-zaions)
+
+The same preview-first cleanup on other systems: [linux-cleanup](https://linux-cleanup.aoneahsan.com) for Linux and
+[windowsweep](https://windowsweep.aoneahsan.com) for Windows. Everything else from the same maker is on
+[one page](https://macleanup.aoneahsan.com/ecosystem).
+
 <a id="links"></a>
 ## 🔗 Links&nbsp;[#](#links)
 
@@ -478,7 +486,7 @@ Made by **the macleanup team** — [macleanup.aoneahsan.com](https://macleanup.a
 | Repository | https://github.com/aoneahsan/macleanup |
 | Issues | https://github.com/aoneahsan/macleanup/issues |
 | Changelog | https://github.com/aoneahsan/macleanup/blob/main/CHANGELOG.md |
-| Desktop app | https://github.com/aoneahsan/macleanup/tree/main/desktop |
+| Desktop app | https://macleanup.aoneahsan.com/download |
 | Support the project | https://aoneahsan.com/payment?project-id=macleanup&project-identifier=macleanup |
 
 <a id="keywords"></a>

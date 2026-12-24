@@ -7,6 +7,19 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [5.3.2] - 2026-12-24
+
+### Fixed
+
+- README: the sections table now gives the recovery tier the script itself uses for sections 4, 13, 14, 20 and 23.
+  Section 14 (`/private/var/folders`) and section 23 (stale build folders) are listed as permanent.
+- README: the source layout is described as it is, an entry file and the modules in `lib/`, and the desktop app link
+  opens the download page.
+
+### Added
+
+- README: a short "More from Zaions" part with linux-cleanup and windowsweep. No code changes.
+
 ## [5.3.1] - 2026-11-21
 
 ### Changed
