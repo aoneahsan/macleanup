@@ -63,3 +63,14 @@ On **"update ORCID profile info"**: regenerate that file from this project's por
 `aoneahsan-cccs-orcid-profile` + `aoneahsan-cccs-bibtex` (agent: `aoneahsan-ccca-orcid`). Never invent a URL, a
 DOI or a release year — an unreachable channel is omitted, never claimed. Importing, and the work-type retype
 that BibTeX cannot perform, are owner-only steps recorded in that folder's `MANUAL-TASKS.md`.
+
+## Context budget
+
+| | |
+|---|---|
+| Last optimized | 2026-12-25 |
+| Next routine optimization eligible | 2027-01-24 |
+| Guide bytes | 4687 B |
+| Covered subtree | Exact repository |
+| Method | Already short; nothing to move |
+| Fleet record | kept in the private workspace |
