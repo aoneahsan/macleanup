@@ -217,6 +217,7 @@ s14_var_folders() {
   # (! -type l) so a link is never followed/expanded, but otherwise do not
   # age-filter: clearing the accumulated state is the whole point of this
   # menu-only nuclear option.
+  ev_item /private/var/folders "$(size_kb /private/var/folders)" delete
   if (( DRY_RUN )); then
     note "[dry-run] sudo find /private/var/folders -mindepth 1 -maxdepth 3 ! -type l -print0 | xargs -0 sudo rm -rf"
   else

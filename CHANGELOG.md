@@ -7,6 +7,13 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [5.3.3] - 2026-12-25
+
+### Fixed
+
+- With `--only` or `--profile`, `--dry-run` left out the steps that ask a question first, although the same run with `--yes` carried them out. It now shows them: browser caches (19), all simulator data (1), old Gradle distributions (2), Docker (4), local snapshots (11), the deep cache (14) and the system font cache (27).
+- The preview of section 14 lists `/private/var/folders` with its size.
+
 ## [5.3.2] - 2026-12-24
 
 ### Fixed

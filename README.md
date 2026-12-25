@@ -43,11 +43,11 @@ It is a terminal tool for macOS only, with no telemetry. `--check-update` contac
 
 | | |
 |---|---|
-| **Version** | `5.3.2` |
+| **Version** | `5.3.3` |
 | **License** | MIT |
 | **Node** | `>=14` (only needed for the `npx` / `npm` install paths) |
 | **Platforms** | macOS 11 Big Sur or later · Apple Silicon + Intel |
-| **Install size** | ~83 kB packed · ~255 kB unpacked (5.3.2, measured with `npm pack`) |
+| **Install size** | ~83 kB packed · ~255 kB unpacked (5.3.3, measured with `npm pack`) |
 | **Types** | None — this is a CLI, not a library |
 | **Status** | Stable · actively maintained |
 

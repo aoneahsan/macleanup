@@ -1,5 +1,15 @@
 # Resolved Issues
 
+### ISSUE-008 — An unattended dry run left out steps the same run with --yes carries out
+
+**Resolved:** 2026-12-25 · fixed in 5.3.3 · **Status:** RESOLVED · **Reported:** 2026-12-25, found while recapturing the desktop walkthrough · **Severity:** high
+
+**Symptom.** `--only 19 --dry-run` listed nothing; `--only 19 --yes` deleted the browser caches. Same for sections 1 (all simulator data), 2 (Gradle distributions), 4, 11, 14 and 27. The desktop app previews without `--yes` and runs with it, so its ledger said "Nothing listed".
+
+**Cause.** `confirm` and `confirm_yes` declined every question in batch mode, also in a dry run.
+
+**Fix.** Both answer yes in an unattended dry run (`lib/01-migrate-legacy-data-dir.sh`). Section 14 lists its folder. Proven on a sample home: 0 items before, 3 items (1.5 GB) after for section 19, and no file changed.
+
 ### ISSUE-003 — `engines.node: ">=14"` is declared but not exercised
 
 **Affected version:** 4.6.1

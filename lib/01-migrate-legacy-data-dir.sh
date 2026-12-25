@@ -22,7 +22,7 @@ fi
 # exports its version as MACLEANUP_VERSION. For a direct `./macleanup.sh`
 # checkout the literal fallback is used; `yarn prepublishOnly` asserts the two
 # stay in sync so they can never drift on a publish.
-SCRIPT_VERSION="${MACLEANUP_VERSION:-5.3.2}"
+SCRIPT_VERSION="${MACLEANUP_VERSION:-5.3.3}"
 SCRIPT_NAME="macleanup"
 TODAY="$(date +%Y-%m-%d)"
 RUN_TIMESTAMP="$(date '+%Y-%m-%d %H:%M:%S %Z')"
@@ -368,6 +368,9 @@ confirm() {
   local prompt="$1" auto_yes="${2:-0}" reply
   if (( ASSUME_YES )); then return 0; fi
   if (( BATCH_MODE )); then
+    # An unattended preview shows what the same run with --yes would do. Declining
+    # here left the item out of the preview although the run deletes it.
+    if (( DRY_RUN )); then return 0; fi
     if (( auto_yes )); then return 0; fi
     return 1
   fi
@@ -379,7 +382,7 @@ confirm() {
 # confirm_yes "prompt" → 0 only if user types literal "yes"
 confirm_yes() {
   local prompt="$1" reply
-  if (( ASSUME_YES && BATCH_MODE )); then return 0; fi
+  if (( BATCH_MODE && ( ASSUME_YES || DRY_RUN ) )); then return 0; fi
   printf '%b%s%b\n%bType "yes" to proceed:%b ' "$YELLOW" "$prompt" "$NC" "$BOLD" "$NC" >&2
   read -r reply || reply=""
   [[ "$reply" == "yes" ]]
